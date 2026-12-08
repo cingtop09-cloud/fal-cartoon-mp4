@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: fal-cartoon-remote-mcp
+    runtime: docker
+    plan: free
+    rootDir: app
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: FAL_KEY
+        sync: false
+      - key: MCP_AUTH_TOKEN
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: MAX_CONCURRENCY
+        value: "1"
+      - key: OUTPUT_DIR
+        value: /app/output
